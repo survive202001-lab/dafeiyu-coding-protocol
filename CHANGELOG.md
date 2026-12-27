@@ -7,6 +7,7 @@
 - **`HARNESS_PREREQUISITES.md`**：E1–E8 环境卡、最小探针、执行/编码/热更新/发布故障树、npm 与 GitHub 发布核验清单、报告用环境卡模板。
 - **2026-12 实战经验账本**：Windows 沙箱造成的 `spawn EPERM`/Win32 5、PowerShell 乱码/缓冲、热更新瞬态 red error、SOURCE/INSTALLED/RELEASE 漂移、npm scope/2FA/`files`/peer、Git CRLF tree 漂移、模拟器与真实宿主的证据边界。
 - 第零问：**我现在真的能执行、能观测、能回滚吗？**
+- **npm 内容包**：新增 `package.json`，以 `@survive202001-lab/dafeiyu-coding-protocol@4.1.0` 发布；公开 `README.md` 补 npm 安装和复制到 DSH 技能目录的步骤。
 
 ### Changed
 - 协议版本、`SKILL.md` / `METHODOLOGY.md` 标题与使用说明更新为 v4.1；v4.0 原有定档、排名、护栏、测量、三层验证、可信边界等主文保留。

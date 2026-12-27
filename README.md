@@ -2,6 +2,20 @@
 
 面向编码智能体的开源工作协议：先证明环境可执行、可观测、可回滚，再定档、测量、修改、验证与交付。适用于 DSH、其他编码 Harness，以及游戏 bot、模拟器、算法打榜等有引擎/对手/评分的封闭系统。
 
+## 安装
+
+### npm（内容包）
+
+```sh
+npm install @survive202001-lab/dafeiyu-coding-protocol@4.1.0
+```
+
+这只是把协议文件装进 `node_modules/@survive202001-lab/dafeiyu-coding-protocol/`，npm 不会自动修改 DSH 技能目录。若要在 DSH 中作为技能加载，把包内的 `SKILL.md`、`METHODOLOGY.md`、`HARNESS_PREREQUISITES.md` 等文件复制到 `~/.dsh/skills/dafeiyu-coding/`（Windows 为 `%USERPROFILE%\.dsh\skills\dafeiyu-coding\`），刷新技能列表，确认版本显示为 v4.1。
+
+### GitHub
+
+仓库地址：<https://github.com/survive202001-lab/dafeiyu-coding-protocol>。可下载 Release 的源码压缩包，或直接克隆仓库后把所需文件复制到 `~/.dsh/skills/dafeiyu-coding/`。
+
 ## 这份仓库里有什么
 
 | 文件 | 用途 |

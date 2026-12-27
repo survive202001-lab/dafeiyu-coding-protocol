@@ -1,0 +1,31 @@
+{
+  "name": "@survive202001-lab/dafeiyu-coding-protocol",
+  "version": "4.1.0",
+  "description": "大肥鱼编程协议 v4.1：先过 H0 环境门，再定档、测量、修改与发布的编码智能体工作协议。",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "skill",
+    "coding-agent",
+    "protocol",
+    "harness"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/survive202001-lab/dafeiyu-coding-protocol.git"
+  },
+  "homepage": "https://github.com/survive202001-lab/dafeiyu-coding-protocol#readme",
+  "bugs": {
+    "url": "https://github.com/survive202001-lab/dafeiyu-coding-protocol/issues"
+  },
+  "files": [
+    "SKILL.md",
+    "METHODOLOGY.md",
+    "HARNESS_PREREQUISITES.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LEGACY_ADDENDA.md",
+    "LICENSE",
+    "SHA256SUMS.txt"
+  ]
+}
