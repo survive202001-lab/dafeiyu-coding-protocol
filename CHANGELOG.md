@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.2.0 — 2026-12-30
+
+### Added
+- **REAL-WORLD ANCHORS #11「陈旧记账 ≠ 当下故障」**：进程内存里的诊断投影（如“会话镜像·未推送”时间戳）在功能停用后不会自动刷新，清它要走控制面热重载换代（蓝绿 swap、失败回滚）或重启宿主，不是改 JSON 或等下次推送。
+- **运行态配置变更入口**：运行中实例的配置走控制面 API（`/api/relay/config`、`/api/relay/tailcat/revoke` 等），直接编辑 `relay.json` 会被内存覆盖；改前备份，吊销旧设备凭据保留最新在用的一条，按凭据时间而非猜 nodekey 身份；热重载有短暂窗口，验证要等恢复后再取快照。
+- `HARNESS_PREREQUISITES.md` 经验账本新增四条：陈旧记账、直接改配置被覆盖、吊销凭据误伤当前设备、热重载窗口误判为回归。
+
+### Changed
+- 协议版本、`SKILL.md` / `METHODOLOGY.md` / `README.md` / `package.json` 与 `HARNESS_PREREQUISITES.md` 适用版本更新为 v4.2；其余主文保持不变。
+
+### Compatibility
+- 不要求 DSH 特定版本才能阅读或应用；具体命令/API/权限行为以当前实例和实测为准。
+- 不构成对任意宿主 API 或第三方服务的稳定性承诺。
+
 ## v4.1.0 — 2026-12-27
 
 ### Added

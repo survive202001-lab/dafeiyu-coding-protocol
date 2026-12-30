@@ -1,7 +1,7 @@
 {
   "name": "@survive202001-lab/dafeiyu-coding-protocol",
-  "version": "4.1.0",
-  "description": "大肥鱼编程协议 v4.1：先过 H0 环境门，再定档、测量、修改与发布的编码智能体工作协议。",
+  "version": "4.2.0",
+  "description": "大肥鱼编程协议 v4.2：先过 H0 环境门，再定档、测量、修改与发布的编码智能体工作协议。",
   "license": "MIT",
   "keywords": [
     "dsh",

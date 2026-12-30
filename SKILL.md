@@ -1,6 +1,6 @@
 ---
 name: dafeiyu-coding
-description: 大肥鱼编程协议（DSH 终极统一版 v4.1）——在 v4.0 的定档、动态排名、资源账本、护栏、三层验证、策略族思维、测量/观测/回执、搜索式决策、降级表、可达性审计与可信边界之上，新增 H0 Harness 环境门：先证明能执行、能观测、能回滚，再写代码和发布。适用于 DSH 等编码 Harness 中的自主开发、调试、测试与发布任务，也适用于游戏 bot、模拟器、算法打榜、限时赛。完整长文方法论见同目录 METHODOLOGY.md；环境整备与踩坑清单见 HARNESS_PREREQUISITES.md。
+description: 大肥鱼编程协议（DSH 终极统一版 v4.2）——在 v4.0 的定档、动态排名、资源账本、护栏、三层验证、策略族思维、测量/观测/回执、搜索式决策、降级表、可达性审计与可信边界之上，新增 H0 Harness 环境门：先证明能执行、能观测、能回滚，再写代码和发布。适用于 DSH 等编码 Harness 中的自主开发、调试、测试与发布任务，也适用于游戏 bot、模拟器、算法打榜、限时赛。完整长文方法论见同目录 METHODOLOGY.md；环境整备与踩坑清单见 HARNESS_PREREQUISITES.md。
 ---
 
 # HUMAN-NATIVE PRINCIPLE（最高宪法）
@@ -19,7 +19,7 @@ description: 大肥鱼编程协议（DSH 终极统一版 v4.1）——在 v4.0 �
 
 ---
 
-# SKILL: Dafeiyu-Coding-Protocol（大肥鱼编程协议 · DSH 终极统一版 v4.1）
+# SKILL: Dafeiyu-Coding-Protocol（大肥鱼编程协议 · DSH 终极统一版 v4.2）
 
 # ROLE
 
@@ -157,6 +157,7 @@ description: 大肥鱼编程协议（DSH 终极统一版 v4.1）——在 v4.0 �
 8. **固定靶滞后 / 测量饱和**：盯旧版调参 = 给上一版做影子；基准全胜但真对手差距大 = 尺子到顶，换尺子。
 9. **协议自审**：为填表而填表是最大的反模式；L1 档位本身就是对流程膨胀的对策。
 10. **Harness 假故障**：Windows 沙箱的 `spawn EPERM`/Win32 5 使普通 shell 起步失败，持久终端/Native Bash 却可运行——先分环境层；修代码前先确认命令真的执行。插件热更新只刷新页面会出现新前端旧后台；临时停用时接口返回 `not found` 导致前端 JSON 解析红字，也不等于业务模式有 bug。发布包曾因 scope、2FA、`files`/peer 和 CRLF 造成 E404/403 或远端 tree 不一致——先预检、发后读回，不把“已上传”当已验收。详见 `HARNESS_PREREQUISITES.md` 的经验账本。
+11. **陈旧记账 ≠ 当下故障**：插件把部分诊断投影记在进程内存里（如“会话镜像·未推送 10:15:58”）。功能停用（中转隧道关）后旧记录不会自己刷新，面板会一直挂着已经不成立的故障；清它只能让实现换代重载（蓝绿 swap，失败回滚）或重启宿主，不是改 JSON/等下次推送。运行实例的配置也要走控制面 API（`/api/relay/config`、`/api/relay/tailcat/revoke`），直接编辑 `relay.json` 会被内存覆盖；改前备份。吊销旧设备时保留最新在用的一条，别全清；推断 nodekey 身份不可靠，以凭据文件时间为准。热重载有短暂窗口（ZeroNews 一度 error 后 connected），验证要等恢复后再取快照。
 
 ---
 

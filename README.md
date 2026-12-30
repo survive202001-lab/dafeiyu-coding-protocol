@@ -1,4 +1,4 @@
-# 大肥鱼编程协议（Dafeiyu Coding Protocol）v4.1
+# 大肥鱼编程协议（Dafeiyu Coding Protocol）v4.2
 
 面向编码智能体的开源工作协议：先证明环境可执行、可观测、可回滚，再定档、测量、修改、验证与交付。适用于 DSH、其他编码 Harness，以及游戏 bot、模拟器、算法打榜等有引擎/对手/评分的封闭系统。
 
@@ -7,10 +7,10 @@
 ### npm（内容包）
 
 ```sh
-npm install @survive202001-lab/dafeiyu-coding-protocol@4.1.0
+npm install @survive202001-lab/dafeiyu-coding-protocol@4.2.0
 ```
 
-这只是把协议文件装进 `node_modules/@survive202001-lab/dafeiyu-coding-protocol/`，npm 不会自动修改 DSH 技能目录。若要在 DSH 中作为技能加载，把包内的 `SKILL.md`、`METHODOLOGY.md`、`HARNESS_PREREQUISITES.md` 等文件复制到 `~/.dsh/skills/dafeiyu-coding/`（Windows 为 `%USERPROFILE%\.dsh\skills\dafeiyu-coding\`），刷新技能列表，确认版本显示为 v4.1。
+这只是把协议文件装进 `node_modules/@survive202001-lab/dafeiyu-coding-protocol/`，npm 不会自动修改 DSH 技能目录。若要在 DSH 中作为技能加载，把包内的 `SKILL.md`、`METHODOLOGY.md`、`HARNESS_PREREQUISITES.md` 等文件复制到 `~/.dsh/skills/dafeiyu-coding/`（Windows 为 `%USERPROFILE%\.dsh\skills\dafeiyu-coding\`），刷新技能列表，确认版本显示为 v4.2。
 
 ### GitHub
 
@@ -23,8 +23,16 @@ npm install @survive202001-lab/dafeiyu-coding-protocol@4.1.0
 | [`SKILL.md`](SKILL.md) | **可执行入口**：人类适应原则、Phase −1 H0 环境门、L1/L2/L3 分档、铁律、护栏、工作流、报告格式与自检 |
 | [`METHODOLOGY.md`](METHODOLOGY.md) | **完整方法论**：第 −1 部分 Harness 前提，加上测量/观测/回执、搜索式决策、降级、策略族、可信边界、复盘与版本演进 |
 | [`HARNESS_PREREQUISITES.md`](HARNESS_PREREQUISITES.md) | **Harness 环境整备手册**：E1–E8 环境卡、最小探针、执行/编码/热更新/发布故障树、2026-12 真实踩坑经验账本 |
-| [`CHANGELOG.md`](CHANGELOG.md) | 版本变化；v4.1 相对 v4.0 的增补与兼容性 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 版本变化；v4.2 相对 v4.1 的增补与兼容性 |
 | [`LEGACY_ADDENDA.md`](LEGACY_ADDENDA.md) | v4.0 之前的合并记录与历史哈希；旧原文不随现行协议安装 |
+
+## v4.2 的核心变化
+
+**运行实例的陈旧记账不是当下故障，改运行态配置走控制面。**
+
+1. **陈旧记账 ≠ 当下故障**：插件进程内存里的诊断投影（如“会话镜像·未推送 10:15:58”）在功能停用后不会自己刷新；清它要走控制面热重载换代或重启宿主，不是改 JSON / 等下次推送。
+2. **配置变更走正式入口**：直接编辑运行中实例的 `relay.json` 会被内存覆盖；改前备份，吊销旧设备凭据保留最新在用的一条，按时间证据而非猜测。
+3. **经验账本补四条**：陈旧记账、直接改配置被覆盖、吊销凭据误伤当前设备、热重载窗口误判为回归。
 
 ## v4.1 的核心变化
 
@@ -36,7 +44,7 @@ npm install @survive202001-lab/dafeiyu-coding-protocol@4.1.0
 4. **发布可核验**：`npm pack`/文件白名单、scope/token/2FA、干净目录安装精确版本；Git 看真实 ref/tree/payload，不以“本地看起来一样”代替。
 5. **经验账本**：把 2026-12 实战中的 Windows 沙箱启动失败、PowerShell 编码、热更新瞬态错误、scope/2FA、CRLF tree 漂移等整理成“症状→真因→处置→协议落点”。
 
-> 本次为 **v4.1**：保留 v4.0 的全部分档、测量、护栏与证据体系；新增第 −1 部分（环境前提）及实战经验。升级前的 v4.0 原文保留在作者工作区的 `_legacy/` 历史快照中，不在公开安装包内。
+> 本次为 **v4.2**：保留 v4.1 的全部分档、测量、护栏与证据体系；补充运行态陈旧记账与配置变更入口的实战经验。v4.1 之前的原文保留在作者工作区的 `_legacy/` 历史快照中，不在公开安装包内。
 
 ## 怎么用
 
