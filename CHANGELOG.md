@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.3.0 — 2026-12-31
+
+### Added
+- **多智能体协作独立专题**：`SKILL.md` 新增 `MULTI-AGENT FIELD NOTE（AI 搬家大赛 Opus × Astra）`，并新增 `MULTI_AGENT_CASEBOOK.md`（含来源验证、三处常见误读、Opus 投掷打分与限时 `drop` 危险区、Astra 的 0.23 s 移动预测与 5 点投掷、迁移到 DSH 的协作规则及四臂消融设计）。
+- 实证来源：`AI-Game-Arena` 固定提交 `926bd15bf41f8ef510b6fcb93c1a8e36af749676` 的 `01-astra/bot.cjs`、`05-opus/bot.cjs`、官方 `analysis/README.md`。明确标注为静态源码核对与官方成绩汇总，**未运行消融**；比分与第一轮四关合计动作数不用于冒充因果。
+
+### Changed
+- 协议版本与元数据更新为 v4.3；npm `files` 白名单加入 `MULTI_AGENT_CASEBOOK.md`；README 增加案例入口与 v4.3 变化说明；`METHODOLOGY.md`、`HARNESS_PREREQUISITES.md` 的版本指针同步更新。
+- 主文原有的 H0、定档、测量、护栏、策略族、可信边界等内容保持兼容；`SHA256SUMS.txt` 重新生成。
+
+### Compatibility
+- 仍是不依赖宿主的协议文本；具体命令/API/权限行为以当前实例实测为准。新增案例是学习材料，不构成对第三方比赛胜负或策略复现效果的保证。
+
 ## v4.2.0 — 2026-12-30
 
 ### Added

@@ -1,4 +1,4 @@
-# 大肥鱼编程协议（Dafeiyu Coding Protocol）v4.2
+# 大肥鱼编程协议（Dafeiyu Coding Protocol）v4.3
 
 面向编码智能体的开源工作协议：先证明环境可执行、可观测、可回滚，再定档、测量、修改、验证与交付。适用于 DSH、其他编码 Harness，以及游戏 bot、模拟器、算法打榜等有引擎/对手/评分的封闭系统。
 
@@ -7,10 +7,10 @@
 ### npm（内容包）
 
 ```sh
-npm install @survive202001-lab/dafeiyu-coding-protocol@4.2.0
+npm install @survive202001-lab/dafeiyu-coding-protocol@4.3.0
 ```
 
-这只是把协议文件装进 `node_modules/@survive202001-lab/dafeiyu-coding-protocol/`，npm 不会自动修改 DSH 技能目录。若要在 DSH 中作为技能加载，把包内的 `SKILL.md`、`METHODOLOGY.md`、`HARNESS_PREREQUISITES.md` 等文件复制到 `~/.dsh/skills/dafeiyu-coding/`（Windows 为 `%USERPROFILE%\.dsh\skills\dafeiyu-coding\`），刷新技能列表，确认版本显示为 v4.2。
+这只是把协议文件装进 `node_modules/@survive202001-lab/dafeiyu-coding-protocol/`，npm 不会自动修改 DSH 技能目录。若要在 DSH 中作为技能加载，把包内文件复制到 `~/.dsh/skills/dafeiyu-coding/`（Windows 为 `%USERPROFILE%\.dsh\skills\dafeiyu-coding\`），刷新技能列表，确认版本显示为 v4.3。
 
 ### GitHub
 
@@ -23,8 +23,18 @@ npm install @survive202001-lab/dafeiyu-coding-protocol@4.2.0
 | [`SKILL.md`](SKILL.md) | **可执行入口**：人类适应原则、Phase −1 H0 环境门、L1/L2/L3 分档、铁律、护栏、工作流、报告格式与自检 |
 | [`METHODOLOGY.md`](METHODOLOGY.md) | **完整方法论**：第 −1 部分 Harness 前提，加上测量/观测/回执、搜索式决策、降级、策略族、可信边界、复盘与版本演进 |
 | [`HARNESS_PREREQUISITES.md`](HARNESS_PREREQUISITES.md) | **Harness 环境整备手册**：E1–E8 环境卡、最小探针、执行/编码/热更新/发布故障树、2026-12 真实踩坑经验账本 |
-| [`CHANGELOG.md`](CHANGELOG.md) | 版本变化；v4.2 相对 v4.1 的增补与兼容性 |
+| [`MULTI_AGENT_CASEBOOK.md`](MULTI_AGENT_CASEBOOK.md) | **多智能体协作案例手册**：Opus × Astra 搬家大赛源码对照、证据纠偏、DSH 迁移规则和消融实验表 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 版本变化；v4.3 新增案例专题、v4.2 运行态经验与兼容性 |
 | [`LEGACY_ADDENDA.md`](LEGACY_ADDENDA.md) | v4.0 之前的合并记录与历史哈希；旧原文不随现行协议安装 |
+
+## v4.3 的核心变化
+
+**先按层看机制，再决定向谁学什么：预测对方的未来位置，同时公布自己动作的影响范围。**
+
+1. **新增独立专题**：`SKILL.md` 的 `MULTI-AGENT FIELD NOTE` 给出可马上执行的分层协作原则；[`MULTI_AGENT_CASEBOOK.md`](MULTI_AGENT_CASEBOOK.md) 给完整源码定位、对比表和四臂消融设计。
+2. **实例一：Opus 投掷不是“全图预测”**：常规 A* 只避让队友当前圆；约 99 个投掷候选落点评分才会预测队友未来 0/0.5/1 s，选定后用带过期时间的 `drop` 危险区让队友也避让。
+3. **实例二：Astra 移动会预测，但投掷目标不会**：路径/滑行动态含 0.23 s 队友外推；`padPoint()` 只评估 5 个固定垫面点与物品净空。它说明局部物理稳不等于全局协作最优。
+4. **证据纪律**：官方动作统计是第一轮四关合计而非灯塔单关因果；本专题只做静态源码核对，未运行消融。学到的是可迁移的机制假设、指标分层与实验方案，不是“某队必胜”结论。
 
 ## v4.2 的核心变化
 
@@ -44,7 +54,7 @@ npm install @survive202001-lab/dafeiyu-coding-protocol@4.2.0
 4. **发布可核验**：`npm pack`/文件白名单、scope/token/2FA、干净目录安装精确版本；Git 看真实 ref/tree/payload，不以“本地看起来一样”代替。
 5. **经验账本**：把 2026-12 实战中的 Windows 沙箱启动失败、PowerShell 编码、热更新瞬态错误、scope/2FA、CRLF tree 漂移等整理成“症状→真因→处置→协议落点”。
 
-> 本次为 **v4.2**：保留 v4.1 的全部分档、测量、护栏与证据体系；补充运行态陈旧记账与配置变更入口的实战经验。v4.1 之前的原文保留在作者工作区的 `_legacy/` 历史快照中，不在公开安装包内。
+> 本次为 **v4.3**：保留 v4.2 与 v4.1 的全部分档、测量、护栏与证据体系，新增多智能体协作实例专题。更早以前的原文保留在作者工作区的 `_legacy/` 历史快照中，不在公开安装包内。
 
 ## 怎么用
 
