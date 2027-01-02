@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.4.0 — 2027-01-02
+
+### Added
+- **宽度与精度专题**：`SKILL.md` 新增 CRITICAL RULE #12、`DATA-PATH & PRECISION FIELD NOTE（位宽史 × Meta-Infer）`、锚点 #12 与反模式/自检；`METHODOLOGY.md` 新增 3.7 节「先定宽，再找瓶颈；有损必回归；结论写口径」及误读、反模式、收尾检查与版本表；新增 `WIDTH_PRECISION_CASEBOOK.md`（CPU 位宽史 × Meta-Infer：来源与证据等级、位宽史五个事实、六条硬规则、反模式与速查）。
+- 来源：视频字幕稿 `44896617326 中文字幕.srt`（2027-01-01，本机豆包导出）、Meta-Infer 开源仓库 <https://github.com/Meta-Stone-AI/Meta-Infer>（Apache-2.0）、是石科技官网产品页 <https://meta-stone.com/meta-infer>、极客公园报道 <https://www.geekpark.net/news/371062>（2026-09-28）；`gr.cri.cn` 链接本机 405 未读取。Meta-Infer 性能/精度数字标注为官方自述/A 级引用，本机未复跑。
+
+### Changed
+- 协议版本与元数据更新为 v4.4；`package.json` 版本修正为 4.4.0，`files` 白名单补 `MULTI_AGENT_CASEBOOK.md` 与 `WIDTH_PRECISION_CASEBOOK.md`，description 更新；README 增加案例入口、npm 版本与 v4.4 变化；`HARNESS_PREREQUISITES.md`、`MULTI_AGENT_CASEBOOK.md` 适用版本指针更新；`SHA256SUMS.txt` 重新生成。
+- 主文原有 H0、定档、测量、护栏、策略族、可信边界等内容保持兼容。
+
+### Compatibility
+- 仍是不依赖宿主的协议文本；Meta-Infer 与位宽史内容为学习案例，不构成对第三方推理引擎性能、硬件兼容性或精度的保证。
+- 本项目为**实验性质**：README 标题、技能描述与 npm 包描述均已标注【实验性质】。
+
 ## v4.3.0 — 2026-12-31
 
 ### Added

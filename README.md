@@ -1,16 +1,18 @@
-# 大肥鱼编程协议（Dafeiyu Coding Protocol）v4.3
+# 【实验性质】大肥鱼编程协议（Dafeiyu Coding Protocol）v4.4
 
 面向编码智能体的开源工作协议：先证明环境可执行、可观测、可回滚，再定档、测量、修改、验证与交付。适用于 DSH、其他编码 Harness，以及游戏 bot、模拟器、算法打榜等有引擎/对手/评分的封闭系统。
+
+> **【实验性质】** 本项目是作者个人的实验性协议与案例整理，不是成熟产品或稳定规范；内容会继续变动，所有规则、结论、命令与数字请以你自己的实测为准。
 
 ## 安装
 
 ### npm（内容包）
 
 ```sh
-npm install @survive202001-lab/dafeiyu-coding-protocol@4.3.0
+npm install @survive202001-lab/dafeiyu-coding-protocol@4.4.0
 ```
 
-这只是把协议文件装进 `node_modules/@survive202001-lab/dafeiyu-coding-protocol/`，npm 不会自动修改 DSH 技能目录。若要在 DSH 中作为技能加载，把包内文件复制到 `~/.dsh/skills/dafeiyu-coding/`（Windows 为 `%USERPROFILE%\.dsh\skills\dafeiyu-coding\`），刷新技能列表，确认版本显示为 v4.3。
+这只是把协议文件装进 `node_modules/@survive202001-lab/dafeiyu-coding-protocol/`，npm 不会自动修改 DSH 技能目录。若要在 DSH 中作为技能加载，把包内文件复制到 `~/.dsh/skills/dafeiyu-coding/`（Windows 为 `%USERPROFILE%\.dsh\skills\dafeiyu-coding\`），刷新技能列表，确认版本显示为 v4.4。
 
 ### GitHub
 
@@ -24,8 +26,20 @@ npm install @survive202001-lab/dafeiyu-coding-protocol@4.3.0
 | [`METHODOLOGY.md`](METHODOLOGY.md) | **完整方法论**：第 −1 部分 Harness 前提，加上测量/观测/回执、搜索式决策、降级、策略族、可信边界、复盘与版本演进 |
 | [`HARNESS_PREREQUISITES.md`](HARNESS_PREREQUISITES.md) | **Harness 环境整备手册**：E1–E8 环境卡、最小探针、执行/编码/热更新/发布故障树、2026-12 真实踩坑经验账本 |
 | [`MULTI_AGENT_CASEBOOK.md`](MULTI_AGENT_CASEBOOK.md) | **多智能体协作案例手册**：Opus × Astra 搬家大赛源码对照、证据纠偏、DSH 迁移规则和消融实验表 |
-| [`CHANGELOG.md`](CHANGELOG.md) | 版本变化；v4.3 新增案例专题、v4.2 运行态经验与兼容性 |
+| [`WIDTH_PRECISION_CASEBOOK.md`](WIDTH_PRECISION_CASEBOOK.md) | **宽度与精度案例手册**：CPU 位宽史五个事实、Meta-Infer 工程逻辑与证据等级、六条硬规则、反模式与速查 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 版本变化；v4.4 新增宽度与精度专题、v4.3 多智能体案例、v4.2 运行态经验与兼容性 |
 | [`LEGACY_ADDENDA.md`](LEGACY_ADDENDA.md) | v4.0 之前的合并记录与历史哈希；旧原文不随现行协议安装 |
+
+## v4.4 的核心变化
+
+**先定宽，再找瓶颈；有损必回归；结论写口径。**
+
+1. **新增独立专题**：`SKILL.md` 的 `DATA-PATH & PRECISION FIELD NOTE` 给出可执行判据；[`WIDTH_PRECISION_CASEBOOK.md`](WIDTH_PRECISION_CASEBOOK.md) 给出来源、证据等级、位宽史事实表、Meta-Infer 工程逻辑与速查表。
+2. **定宽与有限地址空间**：宽度由数据的最小单位与真实范围决定（4 位 4004、8 位 6502 第 256 关溢出、12 位 PDP-8、8 位外部总线跑 16 位程序的 8088）；上下文/输出超出时做分块、检索、摘要、换出并保留回查路径，不静默截断。
+3. **有损必逐项回归**：压缩、量化、摘要、截断、缓存都是损失层；Meta-Infer 的 QAD 均分提升背后有 GPQA −2.02 的下跌项——均值涨不等于每项安全。
+4. **性能口径写全**：真实负载 + P50/P99 门限、同并发与最大合规吞吐分报、基线不达标标星、同机开关消融；不同负载/基线的单点收益不可相加。
+5. **多 profile + 预演 + 回退**：「能跑起来」≠「能用」；先查预期加速路径是否真命中，警惕静默回退到通用路径。
+6. **证据纪律**：仓库/媒体数字标注为 A 级引用，本机未在相同硬件与协议下复跑；`gr.cri.cn` 链接返回 405，未作为来源。
 
 ## v4.3 的核心变化
 
@@ -54,7 +68,7 @@ npm install @survive202001-lab/dafeiyu-coding-protocol@4.3.0
 4. **发布可核验**：`npm pack`/文件白名单、scope/token/2FA、干净目录安装精确版本；Git 看真实 ref/tree/payload，不以“本地看起来一样”代替。
 5. **经验账本**：把 2026-12 实战中的 Windows 沙箱启动失败、PowerShell 编码、热更新瞬态错误、scope/2FA、CRLF tree 漂移等整理成“症状→真因→处置→协议落点”。
 
-> 本次为 **v4.3**：保留 v4.2 与 v4.1 的全部分档、测量、护栏与证据体系，新增多智能体协作实例专题。更早以前的原文保留在作者工作区的 `_legacy/` 历史快照中，不在公开安装包内。
+> 本次为 **v4.4**：保留 v4.3 的多智能体协作案例、v4.2 的运行态经验与 v4.1 的 H0 环境门，新增宽度与精度专题。更早以前的原文保留在作者工作区的 `_legacy/` 历史快照中，不在公开安装包内。
 
 ## 怎么用
 
@@ -68,6 +82,7 @@ npm install @survive202001-lab/dafeiyu-coding-protocol@4.3.0
 - 这是给编码智能体与工程师的**工作协议**，不是自治系统的安全认证、法律合规意见或对任意宿主 API 的稳定承诺。
 - 文中 DSH/Windows/npm 实例是 2026-12 的实测经验：**命令、报错与变通会随宿主版本和本机权限而变，以当前实例的实测为准**。
 - 没有真实的测试、截图、退出码或官方源回读，就写“未验证”；不为交付好看而夸大证据等级。
+- `WIDTH_PRECISION_CASEBOOK.md` 中的 Meta-Infer 数字来自官方仓库/媒体报道，是本机未复跑的 A 级引用；来源与证据等级已在手册开头标明。
 
 ## 来源与许可
 

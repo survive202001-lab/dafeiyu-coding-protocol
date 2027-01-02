@@ -1,7 +1,7 @@
 {
   "name": "@survive202001-lab/dafeiyu-coding-protocol",
-  "version": "4.3.0",
-  "description": "大肥鱼编程协议 v4.3：先过 H0 环境门，再定档、测量、修改与发布；新增多智能体协作的 Opus/Astra 源码实例。",
+  "version": "4.4.0",
+  "description": "【实验性质】大肥鱼编程协议 v4.4：先过 H0 环境门，再定档、测量、修改与发布的编码智能体工作协议；含多智能体协作与宽度/精度案例。",
   "license": "MIT",
   "keywords": [
     "dsh",
@@ -23,6 +23,7 @@
     "METHODOLOGY.md",
     "HARNESS_PREREQUISITES.md",
     "MULTI_AGENT_CASEBOOK.md",
+    "WIDTH_PRECISION_CASEBOOK.md",
     "README.md",
     "CHANGELOG.md",
     "LEGACY_ADDENDA.md",

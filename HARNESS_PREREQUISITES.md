@@ -1,6 +1,6 @@
 # Harness 环境整备手册（DSH 开工前提）
 
-> 适用：大肥鱼编程协议 v4.3。配套 `SKILL.md` 的 **Phase −1** 与 `METHODOLOGY.md` 的 **第 −1 部分**。
+> 适用：大肥鱼编程协议 v4.4。配套 `SKILL.md` 的 **Phase −1** 与 `METHODOLOGY.md` 的 **第 −1 部分**。
 >
 > 适用范围不限于 DSH：Codex/Claude Code/其他带沙箱、工具和插件的编码 Harness 也适用。文中 DSH 的版本、插件 API 和权限表现均可能随升级改变，**以当前实例的实测为准**。
 
